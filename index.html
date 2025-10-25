@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dashboard de Juízes - FIR</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="logo-fir.png" alt="Logo FIR" class="logo logo-evento"> 
+            
+            <h1>Dashboard de Juízes - II Feira de Inovação e Robótica</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2><span class="icon">&#9997;</span>Cadastrar Nova Equipe</h2>
+            <form id="form-add-team">
+                <div class="form-group">
+                    <label for="team-name">Nome da Equipe:</label>
+                    <input type="text" id="team-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="modality">Modalidade:</label>
+                    <select id="modality" required>
+                        <option value="line-follower">🚀 Seguidor de Linha</option>
+                        <option value="maze">🧩 Desafio do Labirinto</option>
+                        <option value="sumo">🥊 Sumô de Robôs</option>
+                    </select>
+                </div>
+                <div class="form-group hidden" id="sumo-subcategory-group">
+                    <label for="sumo-subcategory">Categoria do Sumô:</label>
+                    <select id="sumo-subcategory">
+                        <option value="lego-auto">Lego - Autônomo</option>
+                        <option value="lego-manual">Lego - Manual</option>
+                        <option value="embarcados-auto">Embarcados - Autônomo</option>
+                        <option value="embarcados-manual">Embarcados - Manual</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Adicionar Equipe</button>
+            </form>
+        </section>
+
+        <nav class="tabs">
+            <button class="tab-link active" data-tab="line-follower">🚀 Seguidor de Linha</button>
+            <button class="tab-link" data-tab="maze">🧩 Desafio do Labirinto</button>
+            <button class="tab-link" data-tab="sumo">🥊 Sumô de Robôs</button>
+        </nav>
+
+        <div id="line-follower" class="tab-content active">
+            <div class="card management-card">
+                <h2>Controle Central - Seguidor de Linha</h2>
+                
+                <div id="lf-central-control">
+                    <div class="control-group">
+                        <div class="form-group lf-select">
+                            <label for="lf-team-select">Selecione a Equipe em Prova:</label>
+                            <select id="lf-team-select"><option value="">Nenhuma equipe cadastrada</option></select>
+                        </div>
+                        
+                        <div class="form-group lf-attempts">
+                            <label>Selecione a Tentativa (1 a 5):</label>
+                            <div class="radio-group lf-attempt-radios">
+                                <input type="radio" id="lf-att1" name="lf-attempt" value="0"><label for="lf-att1">1ª (N/A)</label>
+                                <input type="radio" id="lf-att2" name="lf-attempt" value="1"><label for="lf-att2">2ª (N/A)</label>
+                                <input type="radio" id="lf-att3" name="lf-attempt" value="2"><label for="lf-att3">3ª (N/A)</label>
+                                <input type="radio" id="lf-att4" name="lf-attempt" value="3"><label for="lf-att4">4ª (N/A)</label>
+                                <input type="radio" id="lf-att5" name="lf-attempt" value="4"><label for="lf-att5">5ª (N/A)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="lf-timer-section">
+                        <p id="lf-status-message" class="status-message-text">Selecione a Equipe e a Tentativa.</p>
+                        <div class="timer-display" id="lf-central-timer-display">00:00.000</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-start" id="lf-start-btn" disabled>▶ INICIAR</button>
+                            <button class="btn btn-stop" id="lf-stop-btn" disabled>⏹ Parar</button> 
+                        </div>
+                    </div>
+
+                    <div id="lf-manual-input-group" class="form-group">
+                        <div class="input-grid">
+                            <div class="input-col">
+                                <label for="lf-final-time-input">Tempo Final (s):</label>
+                                <input type="number" id="lf-final-time-input" min="0" step="0.001" placeholder="Registrado automaticamente" readonly>
+                            </div>
+                            <div class="input-col">
+                                <label for="lf-penalties-input">Penalidades (x10s):</label>
+                                <input type="number" id="lf-penalties-input" min="0" value="0">
+                            </div>
+                        </div>
+                        <button id="lf-save-attempt-btn" class="btn btn-save" disabled>💾 SALVAR RESULTADO</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                 <h2 class="ranking-header"> 
+                    <span>Ranking - Seguidor de Linha</span>
+                    <button onclick="exportTableToCSV('line-follower-ranking-table', 'ranking_seguidor_de_linha.csv')" class="btn btn-export">Exportar CSV</button>
+                </h2>
+                <table id="line-follower-ranking-table" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Equipe</th>
+                            <th>Tempos Finais (5x)</th>
+                            <th>Penalidades Totais</th>
+                            <th>Melhor Média (3x)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="maze" class="tab-content">
+            <div class="card">
+                <h2>Cronômetro Central - Desafio do Labirinto</h2>
+                <div id="maze-central-timer-section">
+                    <div class="form-group">
+                        <label for="maze-team-select">Selecione a Equipe em Prova:</label>
+                        <select id="maze-team-select"><option>Nenhuma equipe cadastrada</option></select>
+                    </div>
+                    <div class="form-group" id="maze-attempt-selector">
+                        <label>Selecione a Tentativa:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="att1" name="attempt" value="0"><label for="att1">1ª</label>
+                            <input type="radio" id="att2" name="attempt" value="1"><label for="att2">2ª</label>
+                            <input type="radio" id="att3" name="attempt" value="2"><label for="att3">3ª</label>
+                        </div>
+                    </div>
+                    <div class="timer-display" id="maze-central-timer-display">00:00.000</div>
+                    <div class="form-group hidden" id="maze-collision-input-group">
+                        <label for="maze-collisions-input">Colisões Nesta Tentativa:</label>
+                        <input type="number" id="maze-collisions-input" min="0" value="0">
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-start" id="maze-start-btn" disabled>▶ Iniciar</button>
+                        <button class="btn btn-stop" id="maze-stop-btn" disabled>⏹ Parar</button>
+                    </div>
+                     <button class="btn btn-save" id="maze-save-btn" disabled>💾 SALVAR RESULTADO</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Resultados das Equipes - Labirinto</h2>
+                <div id="maze-teams-results" class="teams-results-grid"></div>
+            </div>
+             <div class="card">
+                 <h2 class="ranking-header"> 
+                    <span>Ranking - Desafio do Labirinto</span>
+                    <button onclick="exportTableToCSV('maze-ranking-table', 'ranking_desafio_labirinto.csv')" class="btn btn-export">Exportar CSV</button>
+                </h2>
+                <table id="maze-ranking-table" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Equipe</th>
+                            <th>Melhor Tempo</th>
+                            <th>Colisões</th>
+                            <th>Média</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                     <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="sumo" class="tab-content">
+            <div class="card">
+                <h2>Gerenciamento - Sumô de Robôs</h2>
+                <nav class="sub-tabs" id="sumo-sub-tabs">
+                    <button class="sub-tab-link active" data-category="lego-auto">Lego Autônomo</button>
+                    <button class="sub-tab-link" data-category="lego-manual">Lego Manual</button>
+                    <button class="sub-tab-link" data-category="embarcados-auto">Embarcados Autônomo</button>
+                    <button class="sub-tab-link" data-category="embarcados-manual">Embarcados Manual</button>
+                </nav>
+                <div id="sumo-category-content">
+                    <div id="sumo-match-setup">
+                        <div class="form-group"><label for="teamA">Equipe A:</label><select id="teamA"></select></div>
+                        <div class="form-group"><label for="teamB">Equipe B:</label><select id="teamB"></select></div>
+                        <button id="start-match-btn" class="btn">Criar Partida</button>
+                    </div>
+                    <div id="sumo-current-match" class="hidden"></div>
+                </div>
+            </div>
+             <div class="card">
+                 <h2 class="ranking-header"> 
+                    <span>Ranking - Sumô de Robôs (<span id="sumo-ranking-title">Lego Autônomo</span>)</span>
+                    <button onclick="exportTableToCSV('sumo-ranking-table', 'ranking_sumo.csv')" class="btn btn-export">Exportar CSV</button>
+                </h2>
+                <table id="sumo-ranking-table" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Equipe</th>
+                            <th>Vitórias</th>
+                            <th>Partidas</th>
+                        </tr>
+                    </thead>
+                     <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
